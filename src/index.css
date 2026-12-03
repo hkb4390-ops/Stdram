@@ -1,0 +1,481 @@
+@import "tailwindcss";
+
+/* Study Ram Hub — Colorful Cobalt & Warm Stone App Shell + HRRY BAT Smooth Animations */
+:root {
+  --hd-blue: #3338c9;
+  --hd-blue-dark: #2428a8;
+  --hd-blue-soft: #ecebff;
+  --hd-bg: #f6f4f1;
+  --hd-card: #ffffff;
+  --hd-line: #e4e0db;
+  --hd-text: #1f1f2b;
+  --hd-sub: #7b7b88;
+  --hd-purple: #8446d6;
+  --hd-green: #16a34a;
+  --hd-gold: #ffd166;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #14152e;
+  color: var(--hd-text);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ---- App Frame ---- */
+.hd-app {
+  --bar-h: 60px;
+  position: relative;
+  max-width: 1060px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding-bottom: 104px;
+  background: linear-gradient(180deg, #f5f3ff 0%, #f6f4f1 28%, #f4f5fb 100%);
+  color: var(--hd-text);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 60px rgba(10, 12, 55, 0.55);
+}
+
+/* ---- Top Bar ---- */
+.hd-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--bar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 14px;
+  background: linear-gradient(90deg, #3338c9 0%, #4f35d4 55%, #2428a8 100%);
+  color: #fff;
+  box-shadow: 0 3px 14px rgba(36, 40, 168, 0.35);
+}
+
+.hd-ibtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  transition: background 0.18s ease, transform 0.14s ease;
+}
+
+.hd-ibtn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.hd-ibtn:active {
+  background: rgba(255, 255, 255, 0.24);
+  transform: scale(0.94);
+}
+
+/* ---- Colorful Hero Card ---- */
+.srh-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 20px 18px;
+  background: linear-gradient(135deg, #3338c9 0%, #6d35d8 52%, #1d218a 100%);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(51, 56, 201, 0.3);
+  border: 1px solid rgba(196, 200, 255, 0.28);
+}
+
+.srh-hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent);
+  pointer-events: none;
+}
+
+.srh-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffd166;
+  box-shadow: 0 0 12px rgba(255, 209, 102, 0.95);
+  animation: srh-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes srh-pulse {
+  50% {
+    transform: scale(1.65);
+    opacity: 0.45;
+  }
+}
+
+/* ---- Quick Action Tiles ---- */
+.hd-tile {
+  background: var(--hd-card);
+  border: 1px solid var(--hd-line);
+  border-radius: 14px;
+  padding: 13px 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 2px 6px rgba(30, 30, 80, 0.05);
+  transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.hd-tile:hover {
+  transform: translateY(-2px);
+  border-color: #b7b5ed;
+  box-shadow: 0 8px 18px rgba(51, 56, 201, 0.1);
+}
+
+.hd-tile:active {
+  transform: scale(0.97);
+}
+
+.hd-tile.on {
+  background: var(--hd-blue-soft);
+  border-color: var(--hd-blue);
+}
+
+/* ---- Search Bar ---- */
+.hd-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1.5px solid #c9c7f2;
+  border-radius: 14px;
+  padding: 0 13px;
+  height: 48px;
+  color: var(--hd-blue);
+  box-shadow: 0 2px 8px rgba(51, 56, 201, 0.06);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.hd-search:focus-within {
+  border-color: var(--hd-blue);
+  box-shadow: 0 0 0 3px rgba(51, 56, 201, 0.14);
+}
+
+/* ---- Filter Tabs ---- */
+.hd-tab-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #656578;
+  background: #fff;
+  border: 1px solid var(--hd-line);
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.hd-tab-btn:hover {
+  border-color: #b9b6eb;
+  color: var(--hd-blue);
+}
+
+.hd-tab-btn.on {
+  background: linear-gradient(135deg, #3338c9, #6d35d8);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(51, 56, 201, 0.28);
+}
+
+/* ---- Colorful Platform Card ---- */
+.srh-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--hd-card);
+  border: 1px solid var(--hd-line);
+  box-shadow: 0 3px 10px rgba(30, 30, 75, 0.055);
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.22s ease, box-shadow 0.24s ease;
+  animation: srh-rise 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.srh-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(120deg, transparent 22%, rgba(99, 102, 241, 0.08) 50%, transparent 78%);
+  transform: translateX(-115%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.srh-card:hover {
+  transform: translateY(-3px);
+  border-color: #b7b5ed;
+  box-shadow: 0 14px 28px rgba(36, 40, 168, 0.13);
+}
+
+.srh-card:hover::before {
+  transform: translateX(115%);
+}
+
+@keyframes srh-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.srh-logo-frame {
+  width: 56px;
+  height: 56px;
+  border-radius: 15px;
+  padding: 2.5px;
+  flex: 0 0 auto;
+  box-shadow: 0 4px 12px rgba(51, 56, 201, 0.16);
+}
+
+.srh-logo-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 12.5px;
+  overflow: hidden;
+  background: #f5f4fb;
+  display: grid;
+  place-items: center;
+}
+
+/* ---- Floating Bottom Pill Nav ---- */
+.hd-nav {
+  position: fixed;
+  z-index: 40;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(460px, calc(100% - 24px));
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 6px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid #dedbe9;
+  box-shadow: 0 10px 30px rgba(20, 20, 70, 0.26);
+}
+
+.hd-nav button {
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 0;
+  border-radius: 16px;
+  color: #7c7a8a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.hd-nav button.on {
+  background: var(--hd-blue-soft);
+  color: var(--hd-blue);
+}
+
+/* ---- Splash Screen ---- */
+.hd-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 20px 28px;
+  background: radial-gradient(120% 80% at 50% 25%, #4b3fe2 0%, #2b2fb8 55%, #14165f 100%);
+  color: #fff;
+  transition: opacity 0.42s ease, transform 0.42s ease;
+}
+
+.hd-splash.hd-leave {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.hd-splash-logo {
+  position: relative;
+  width: 164px;
+  height: 164px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 24px;
+}
+
+.hd-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.38);
+  animation: hd-rot 9s linear infinite;
+}
+
+.hd-ring2 {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  border-top-color: #ffd166;
+  animation: hd-rot 1.6s linear infinite reverse;
+}
+
+@keyframes hd-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hd-splash-bar {
+  width: 240px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  margin-top: 28px;
+  overflow: hidden;
+}
+
+.hd-splash-bar div {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd166, #ffffff, #a5abff);
+  animation: srh-load 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes srh-load {
+  to {
+    width: 100%;
+  }
+}
+
+/* ---- Sheet / Modal Overlay ---- */
+.hd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(12, 12, 36, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+}
+
+@media (min-width: 560px) {
+  .hd-overlay {
+    align-items: center;
+  }
+}
+
+.hd-sub-card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  padding: 18px 20px 20px;
+  border-radius: 26px;
+  color: #fff;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, #3b41dd 0%, #23268f 55%, #141658 100%);
+  box-shadow: 0 -10px 60px rgba(70, 80, 255, 0.4), 0 24px 60px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(160, 168, 255, 0.35);
+  animation: hd-sub-up 0.35s cubic-bezier(0.2, 1.1, 0.3, 1) both;
+}
+
+.srh-modal-light {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid #e4e0db;
+  box-shadow: 0 24px 60px rgba(10, 12, 50, 0.45);
+  animation: hd-sub-up 0.28s cubic-bezier(0.2, 1.05, 0.3, 1) both;
+}
+
+@keyframes hd-sub-up {
+  from {
+    transform: translateY(36px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.hd-toast {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  max-width: calc(100% - 32px);
+  background: #1f2037;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  animation: srh-rise 0.22s ease-out both;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .srh-card,
+  .hd-ring,
+  .hd-ring2,
+  .srh-pulse,
+  .hd-splash-bar div,
+  .hd-sub-card,
+  .srh-modal-light {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hd-splash-bar div {
+    width: 100%;
+  }
+}

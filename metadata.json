@@ -1,0 +1,6 @@
+{
+  "name": "Study Ram Hub",
+  "description": "Study Ram Hub — All Study Web Portals & Multi-Server Hubs in One Place",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
